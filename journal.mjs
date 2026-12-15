@@ -1,4 +1,4 @@
-const feed="https://raw.githubusercontent.com/misslea931/misslea931.github.io/journal/entries.json";
+const feed="https://raw.githubusercontent.com/misslea931/misslea931.github.io/refs/heads/journal/entries.json";
 const status=document.getElementById("journal-status");
 const container=document.getElementById("entries");
 const date=new Intl.DateTimeFormat("en",{dateStyle:"long",timeZone:"UTC"});
