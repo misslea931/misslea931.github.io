@@ -108,6 +108,7 @@
 .entry-copy { font: 400 20px/1.6 var(--serif); white-space: pre-wrap; overflow-wrap: anywhere; }
 .observatory-page { --ink: #24211f; --muted: #625e57; --line: #cec8bc; --violet: #6b4236; --paper: #f7f5ef; }
 .observatory-page #root { font-family: var(--sans); }
+.observatory-page #root > header { display: none; }
 .observatory-page #root:not(:has(.hero)) { padding-top: 36px; }
 .observatory-page .hero { min-height: 320px; }
 .observatory-page canvas { filter: grayscale(1); opacity: .8; }
@@ -116,6 +117,9 @@
 .observatory-page .plot { background: repeating-linear-gradient(90deg, transparent 0 calc(16.666% - 1px), #ded8ce calc(16.666% - 1px) 16.666%); }
 .observatory-page .point::before, .observatory-page .point b { background: #8c6657; }
 .observatory-page .point.selected b, .observatory-page .point:hover b { background: #553229; box-shadow: 0 0 0 5px #bc9c8760; }
+.observatory-page .bar b, .observatory-page .bar i { border-radius: 0; }
+.observatory-page .bar b { background: #8c6657; }
+.observatory-page .event { border-color: var(--accent); }
 .observatory-page #root .switch [aria-pressed=true] { background: var(--ink); }
 @media (max-width: 750px) {
   .journal-intro { grid-template-columns: 1fr; gap: 34px; }
