@@ -11,10 +11,10 @@ function node(tag,text,className){
 }
 
 function article(entry){
- if(typeof entry?.id!=="string"||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id)||
+ if(typeof entry?.id!=="string"||!entry.id.trim()||!entry.id.isWellFormed()||/[\u0000-\u001f\u007f]/u.test(entry.id)||
     typeof entry.title!=="string"||typeof entry.text!=="string"||!Number.isFinite(Date.parse(entry.createdAt)))throw Error();
  const wrapper=node("article",undefined,"journal-entry");
- wrapper.id="entry-"+entry.id;
+ wrapper.id="entry-"+encodeURIComponent(entry.id);
  const time=node("time",date.format(new Date(entry.createdAt)),"eyebrow");
  time.dateTime=entry.createdAt;
  const heading=node("h3");
